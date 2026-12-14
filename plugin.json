@@ -1,0 +1,6 @@
+{
+  "name": "package-strategy",
+  "displayName": "Package Strategy",
+  "description": "A cross-platform Agent Skill that guides AI agents to pick the cleanest package manager (Homebrew, NPM, or native OS) before installing tools.",
+  "version": "1.0.0"
+}
