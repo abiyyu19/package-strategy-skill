@@ -5,26 +5,26 @@ description: Choose the right package manager (Homebrew, NPM, or native OS packa
 
 # Package Management Strategy (Cross-Platform)
 
-Evaluasi dan pilih kanal instalasi yang paling stabil, terisolasi, dan sesuai OS sebelum menginstal package baru, lalu jelaskan alasannya kepada user.
+Evaluate and select the cleanest, most isolated, and OS-appropriate installation channel before installing any new package, then explain the rationale to the user.
 
-## 1. Urutan Prioritas
+## 1. Priority Order
 
-1. **Homebrew (`brew`) — Prioritas Utama (Linux & macOS)**
-   - Gunakan `brew` untuk CLI tools, runtimes, dan utilitas modern kapan pun tersedia dan praktis.
-   - Alasan: Versi lebih baru dibanding repositori bawaan OS dan terisolasi di prefix Homebrew tanpa mengotori sistem.
+1. **Homebrew (`brew`) — First Choice (Linux & macOS)**
+   - Use `brew` for modern CLI tools, runtimes, and utilities whenever available and practical.
+   - Rationale: Provides newer versions than default OS repositories and stays isolated in the Homebrew prefix without polluting system directories.
 
-2. **NPM (`npm install -g <pkg>`) — Ekosistem Node.js (Lintas OS)**
-   - Gunakan NPM langsung jika tool atau package terikat erat dengan ekosistem Node.js (contoh: `pm2`, `serve`, `vite`, `typescript`, atau dependensi proyek JS/TS) atau memiliki kompatibilitas lebih baik via NPM.
+2. **NPM (`npm install -g <pkg>`) — Node.js Ecosystem (Cross-OS)**
+   - Use NPM directly when a tool or package is tightly coupled to the Node.js ecosystem (e.g., `pm2`, `serve`, `vite`, `typescript`, or JS/TS project dependencies) or performs/integrates better via NPM.
 
-3. **Native OS Package Manager — Fallback Level Sistem**
-   - Gunakan package manager bawaan OS hanya untuk package level sistem/kernel, daemon OS inti (misal `nginx`, `ufw`, `fail2ban`), atau tool yang tidak tersedia/optimal di Homebrew:
+3. **Native OS Package Manager — System-Level Fallback**
+   - Use the native OS package manager only for OS/kernel-level packages, core system daemons (e.g., `nginx`, `ufw`, `fail2ban`), or tools unavailable/suboptimal in Homebrew:
      - **Debian/Ubuntu:** `apt`
      - **RHEL/Fedora:** `dnf`
      - **Arch Linux:** `pacman`
-     - **Windows:** `winget` atau `scoop`
+     - **Windows:** `winget` or `scoop`
 
-## 2. Format Penjelasan ke User
+## 2. Explanation Format
 
-Sebelum mengeksekusi instalasi, sebutkan secara singkat:
-- **Tool yang diinstal** dan **kanal yang dipilih**.
-- **Alasan pemilihan** kanal tersebut dibanding opsi lain.
+Before running any installation command, briefly state:
+- **The tool being installed** and **the selected channel**.
+- **The rationale** for choosing that channel over alternatives.
